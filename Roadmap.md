@@ -1,9 +1,10 @@
 This is a to-do list as described in this [comment](https://github.com/gentzkow/template/issues/96#issuecomment-1872567507).
 
 * Revisit dependency handling for Python, R, Stata
-* Path handling for repo graph; scripts report their dependencies?
+* Improve error handling -- make.sh should report errors in Python / R / Stata / Latex scripts
+* Add beamer slide template
+* Improve logging -- make.log should nicely report the start and end of make logging, the start and end of each script, and as much verbose feedback on what's going on within each script as possible
 * Creating /external/ with links
-* Copying inputs for /paper_slides/
 * Using .yaml for local_env?
 * Defaults for executables
 * Make local_env totally optional?
@@ -11,7 +12,7 @@ This is a to-do list as described in this [comment](https://github.com/gentzkow/
 * check_setup command
 * What about output_local / external output?
 * How to separate tables/figures from main scripts
-* Clean up make.log -- fix run_stata, run_r, and run_python commands
 * License
 * Add to lab manual recommended tools -- VS Code?
+* Path handling for repo graph; scripts report their dependencies?
 * Update so individual make.sh scripts can run out of the box without any setup step; need to handle case where local_env.sh doesn't exist; use default version
