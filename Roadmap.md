@@ -16,3 +16,4 @@ This is a to-do list as described in this [comment](https://github.com/gentzkow/
 * Add to lab manual recommended tools -- VS Code?
 * Path handling for repo graph; scripts report their dependencies?
 * Update so individual make.sh scripts can run out of the box without any setup step; need to handle case where local_env.sh doesn't exist; use default version
+* Revisit filling tables in Excel (see [#277](https://github.com/project-alethea/deactivation/issues/277) in `deactivation`)
