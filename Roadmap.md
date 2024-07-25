@@ -2,7 +2,6 @@ This is a to-do list as described in this [comment](https://github.com/gentzkow/
 
 * Revisit dependency handling for Python, R, Stata
 * Improve error handling -- make.sh should report errors in Python / R / Stata / Latex scripts
-* Add beamer slide template
 * Improve logging -- make.log should nicely report the start and end of make logging, the start and end of each script, and as much verbose feedback on what's going on within each script as possible
 * Creating /external/ with links
 * Using .yaml for local_env?
