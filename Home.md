@@ -109,6 +109,15 @@ modules -- for example,
 In this case, each of `1_survey_data`, `2_geo_data`, and `3_admin_data` should have their own `make.sh`, `/source/`, and `/output/`.
 The top-level `1_data` directory should not contain anything other than the subdirectories.
 
+Here are some **key principles** for organizing modules:
+
+* Use numerical prefixes like `1_xxx`, `2_xxx`, etc. to make clear the order in which modules should be run
+* Each module should have a clear scope and purpose that a user can easily guess from its name
+* Modules should be small enough that the `make.sh` script can be run in a reasonable amount of time. If a module takes hours or days to run, it is often a good idea to break it up into multiple smaller modules.
+* Very slow steps should be isolated in separate modules. For example, if there is an estimation step that takes many days to run, this should be in a separate module from other steps like descriptive analysis, formatting tables and figures, etc.
+* Steps that are modified and re-run frequently should be isolated in separate modules. For example, it often makes sense to separate formatting tables and figures from the analysis code that produces the inputs to the tables and figures.
+* Modules should be defined to keep the dependency tree of the repository as simple and untangled as possible. For example, it is often a good sign if all downstream analysis modules call inputs from one or a small number of upstream data-building modules.
+
 ## Make scripts
 
 The script `make.sh` runs a given module from beginning to end. More specifically, it:
@@ -162,7 +171,15 @@ Benefits of following these rules include:
 
 ## External dependencies
 
-In some cases, a repository may depend on data files and other inputs that cannot be committed directly to Git -- e.g., because they are too large or because their license does not permit that. In this case, the local paths to these external dependencies can be defined as shell variables in `user_env.sh`. The `get_inputs.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
+In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `user_env.sh`. The `make.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
+
+The comments in `user_env.sh` should provide detail on the nature of the external files, their provenance, and how a user can locate them. If the external files are raw data, they should be documented with a `README` just like the files in `0_raw`. If the external files are produced in a different repository, they should be called in a way that records the repository and revision that produced them.
+
+## Working with large data/input files
+
+We find that it is a good idea to commit data/input files directly to Git whenever they are not too large. We use [Git LFS](https://git-lfs.com/) for this purpose, and we have had good experience for file sizes up to 10s of megabytes. Committing these files directly to Git means that the code and data are versioned together, that the results are guaranteed to be replicable, and that users do not have to deal with setting up and managing external dependencies.
+
+For very large data or input files, however, committing to Git is inefficient at best. In this case, the inputs should be defined as external dependencies as described above.  
 
 # FAQ
 
