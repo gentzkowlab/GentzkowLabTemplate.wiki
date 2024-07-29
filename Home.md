@@ -1,15 +1,3 @@
-<p style="font-family:courier;font-weight:900;font-size:50px">
-    GentzkowLabTemplate Manual
-</p>
-
-  1. [Overview](#overview)
-  2. [Requirements](#requirements)
-  3. [Setup](#setup)
-  4. [Examples](#examples)
-  5. [Repository organization](#repository-organization)
-  6. [FAQ](#faq)
-
-
 # Overview
 
 This template is designed to provide a simple, extendable, and reproducible framework that allows teams of researchers to to collaborate using multiple software tools (e.g., Python, R, Stata, Latex, Julia) across multiple  platforms (Linux/MacOS, Windows).
