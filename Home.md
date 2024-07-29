@@ -86,7 +86,7 @@ Organizing a repository into modules has several advantages:
 * Any given module can be run from beginning to end in a reasonable amount of time
 * Well-organized modules produce clean commit histories
 
-he default 4-module structure of the template is just an example. You should define and organize modules
+he default structure of the template is just an example. You should define and organize modules
 in the way that makes sense for your projet. You can add additional modules at the top level of the repository --
 for example,
 
@@ -98,16 +98,14 @@ for example,
 
 Each of these subdirectories should have its own `make.sh`, `/source/`, and `/output/`.
 
-You can also subdivide top-level subdirectories into multiple
-modules -- for example,
+You can also subdivide top-level subdirectories into multiple modules -- for example,
 
 * `1_data`
     - `1_survey_data`
     - `2_geo_data`
     - `3_admin_data`
 
-In this case, each of `1_survey_data`, `2_geo_data`, and `3_admin_data` should have their own `make.sh`, `/source/`, and `/output/`.
-The top-level `1_data` directory should not contain anything other than the subdirectories.
+In this case, each of `1_survey_data`, `2_geo_data`, and `3_admin_data` should have their own `make.sh`, `/source/`, and `/output/`. The top-level `1_data` directory should not contain anything other than the subdirectories.
 
 Here are some **key principles** for organizing modules:
 
@@ -174,12 +172,6 @@ Benefits of following these rules include:
 In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `user_env.sh`. The `make.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
 
 The comments in `user_env.sh` should provide detail on the nature of the external files, their provenance, and how a user can locate them. If the external files are raw data, they should be documented with a `README` just like the files in `0_raw`. If the external files are produced in a different repository, they should be called in a way that records the repository and revision that produced them.
-
-## Working with large data/input files
-
-We find that it is a good idea to commit data/input files directly to Git whenever they are not too large. We use [Git LFS](https://git-lfs.com/) for this purpose, and we have had good experience for file sizes up to 10s of megabytes. Committing these files directly to Git means that the code and data are versioned together, that the results are guaranteed to be replicable, and that users do not have to deal with setting up and managing external dependencies.
-
-For very large data or input files, however, committing to Git is inefficient at best. In this case, the inputs should be defined as external dependencies as described above.  
 
 # FAQ
 
