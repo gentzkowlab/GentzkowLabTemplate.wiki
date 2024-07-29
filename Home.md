@@ -61,7 +61,6 @@ The general steps to set up the template to run the example scripts are:
 * `check_setup.sh`: Creates `local_env.sh` at the root of the repository if it doesn't already exist and checks that repository requirements are met.
 * `run_all.sh`: Runs the repository from beginning to end
 * `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git.
-* `/docs/`: Contains documentation (including instructions for the template) as well as other documents related to the project.
 * `/lib/`: Contains code libraries/packages that are used across multiple parts of the repository.
 * `/examples/`: Examples that illustrate how to use the template with specific software tools.
 * `/0_raw/`: Contains raw data, images, etc. that are inputs to the code downstream and are committed to the repository.
