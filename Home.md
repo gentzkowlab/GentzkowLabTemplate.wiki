@@ -79,6 +79,36 @@ are placed in an `/input/` subdirectory with copies (and/or symlinks) of the rel
 
 Out of the box, the template contains 4 modules, `1_data`, `2_analysis`, `3_slides`, and `4_paper`. The subdirectory `0_raw` is not a module because it does not contain code -- it is only used for storing static data.
 
+Organizing a repository into modules has several advantages:
+
+* The high-level structure of the repository is clear to the user
+* Each module is a self-contained unit that a user can understand without looking at other modules
+* Any given module can be run from beginning to end in a reasonable amount of time
+* Well-organized modules produce clean commit histories
+
+he default 4-module structure of the template is just an example. You should define and organize modules
+in the way that makes sense for your projet. You can add additional modules at the top level of the repository --
+for example,
+
+* `1_data`
+* `2_descriptive_analysis`
+* `3_structural_estimation`
+* `4_slides`
+* `5_paper`
+
+Each of these subdirectories should have its own `make.sh`, `/source/`, and `/output/`.
+
+You can also subdivide top-level subdirectories into multiple
+modules -- for example,
+
+* `1_data`
+    - `1_survey_data`
+    - `2_geo_data`
+    - `3_admin_data`
+
+In this case, each of `1_survey_data`, `2_geo_data`, and `3_admin_data` should have their own `make.sh`, `/source/`, and `/output/`.
+The top-level `1_data` directory should not contain anything other than the subdirectories.
+
 ## Make scripts
 
 The script `make.sh` runs a given module from beginning to end. More specifically, it:
@@ -114,6 +144,25 @@ The advantages of using the wrapper commands include:
 * They handle differences in Stata command line syntax across operating systems
 * They handle cases where scripts terminate with errors in a friendly way
 
+## Inputs and outputs
+
+Code in a module's `/source/` directory should only call inputs from the module's `/input/` directory, or, in the case of inputs that are produced within the module itself, from `/output/` or `/temp/` (a temporary directory that will be ignored by Git). **Code should never reference files elsewhere in the repository, or files external to the repository, directly**.
+
+The module's `input` directory should be populated by the module's `make.sh` script. It should never be modified directly by the user.
+
+All output should be placed the module's `/output/` directory.
+
+Benefits of following these rules include:
+* The input-output structure of each module is transparent to the user
+* Modules are self-contained and the code is agnostic about the location of files in the local directory structure
+* `make.sh` can log the state of the inputs at the time when the module was run
+* `make.sh` can guarantee that all contents of `/output/` were produced by a single run of the code
+* If the location of an input file changes, this can be updated once in `get_inputs.sh` (for an input in the repository) or `local_env.sh` (for an external input); there is no need to change file paths in scripts individually.
+* It is easy to produce a graph of the input-output flow of the repository as a whole
+
+## External dependencies
+
+In some cases, a repository may depend on data files and other inputs that cannot be committed directly to Git -- e.g., because they are too large or because their license does not permit that. In this case, the local paths to these external dependencies can be defined as shell variables in `user_env.sh`. The `get_inputs.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
 
 # FAQ
 
