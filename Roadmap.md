@@ -1,10 +1,11 @@
 This is a to-do list as described in this [comment](https://github.com/gentzkow/template/issues/96#issuecomment-1872567507).
 
-* Revisit dependency handling for Python, R, Stata
+* Revisit dependency handling
+* Add examples scripts and run_XXX commands for Lyx and Matlab
 * Improve error handling -- make.sh should report errors in Python / R / Stata / Latex scripts
 * Improve logging -- make.log should nicely report the start and end of make logging, the start and end of each script, and as much verbose feedback on what's going on within each script as possible
 * Creating /external/ with links
-* Using .yaml for local_env?
+* Use .yaml for local_env?
 * Defaults for executables
 * Make local_env totally optional?
 * Write nice header comments for shell commands
