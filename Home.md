@@ -108,8 +108,8 @@ In this case, each of `1_survey_data`, `2_geo_data`, and `3_admin_data` should h
 
 Here are some **key principles** for organizing modules:
 
-* Use numerical prefixes like `1_xxx`, `2_xxx`, etc. to make clear the order in which modules should be run
-* Each module should have a clear scope and purpose that a user can easily guess from its name
+* Use numerical prefixes like `1_xxx`, `2_xxx`, etc. to make clear the order in which modules should be run.
+* Each module should have a clear scope and purpose that a user can easily guess from its name.
 * Modules should be small enough that the `make.sh` script can be run in a reasonable amount of time. If a module takes hours or days to run, it is often a good idea to break it up into multiple smaller modules.
 * Very slow steps should be isolated in separate modules. For example, if there is an estimation step that takes many days to run, this should be in a separate module from other steps like descriptive analysis, formatting tables and figures, etc.
 * Steps that are modified and re-run frequently should be isolated in separate modules. For example, it often makes sense to separate formatting tables and figures from the analysis code that produces the inputs to the tables and figures.
@@ -160,7 +160,7 @@ All output should be placed the module's `/output/` directory.
 
 Benefits of following these rules include:
 * The input-output structure of each module is transparent to the user
-* Modules are self-contained and the code is agnostic about the location of files in the local directory structure
+* Modules are self-contained and can be placed anywhere within the repository's directory structure
 * `make.sh` can log the state of the inputs at the time when the module was run
 * `make.sh` can guarantee that all contents of `/output/` were produced by a single run of the code
 * If the location of an input file changes, this can be updated once in `get_inputs.sh` (for an input in the repository) or `local_env.sh` (for an external input); there is no need to change file paths in scripts individually.
@@ -168,7 +168,7 @@ Benefits of following these rules include:
 
 ## External dependencies
 
-In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `user_env.sh`. The `make.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
+In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `local_env.sh`. The `make.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
 
 The comments in `user_env.sh` should provide detail on the nature of the external files, their provenance, and how a user can locate them. If the external files are raw data, they should be documented with a `README` just like the files in `0_raw`. If the external files are produced in a different repository, they should be called in a way that records the repository and revision that produced them.
 
