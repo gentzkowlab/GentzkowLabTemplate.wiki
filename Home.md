@@ -28,7 +28,7 @@ cd MyRepoName
 # Run the `check_setup.sh` script to create local settings file 
 # local_env.sh, and check that local executables are correctly 
 # installed.
-bash check_setup.sh
+bash /lib/shell/check_setup.sh
 
 # Run the `run_all.sh` script to check that the template runs 
 # without error
@@ -48,7 +48,7 @@ The general steps to set up the template to run the example scripts are:
 4. Update the module(s)' `make.sh` script(s) as follows
     * Uncomment the line beginning `#source "${REPO_ROOT}/...` that loads the relevant `run_XXX` shell command
     * Replace the line beginning `#cp "${REPO_ROOT}/...` with commands to copy any needed inputs to the `/input/` directory
-    * Uncomment the line beginning `# run_...` to execute the relevant `run_XXX` shell command, and replace the placeholder script name with the name of your script(s).
+    * Uncomment the line beginning `# run_...` to execute the relevant `run_XXX` shell command, and replace the placeholder script name with the name of your script(s)
 5. Run the module's `make.sh` script to confirm that the example script executes correctly
 
 The `local_env.sh` settings file at the top level of the repository (created when you run `check_setup.sh` if it didn't exist before) defines the name of executables for software tools like Python and R. If your the name of your local executable is different from the default name you can change it in this file. All such tools you intend to use must be callable from the command line (i.e., must be added to the appropriate system path).
@@ -57,11 +57,10 @@ The `local_env.sh` settings file at the top level of the repository (created whe
 
 ## Overview
 
-* `README.txt`: This readme file.
+* `README.txt`: The repository's readme file.
 * `LICENSE.txt`: The template's MIT License.
-* `check_setup.sh`: Creates `local_env.sh` at the root of the repository if it doesn't already exist and checks that repository requirements are met.
 * `run_all.sh`: Runs the repository from beginning to end
-* `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git.
+* `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git. If it doesn't exist it is created when you run lib/shell/check_setup.sh"
 * `/lib/`: Contains code libraries/packages that are used across multiple parts of the repository.
 * `/examples/`: Examples that illustrate how to use the template with specific software tools.
 * `/0_raw/`: Contains raw data, images, etc. that are inputs to the code downstream and are committed to the repository.
