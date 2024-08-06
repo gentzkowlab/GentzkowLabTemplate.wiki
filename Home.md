@@ -59,7 +59,7 @@ The `local_env.sh` settings file at the top level of the repository (created whe
 
 * `README.txt`: The repository's readme file.
 * `LICENSE.txt`: The template's MIT License.
-* `run_all.sh`: Runs the repository from beginning to end
+* `run_all.sh`: Runs the repository from beginning to end.
 * `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git. If it doesn't exist it is created when you run lib/shell/check_setup.sh"
 * `/lib/`: Contains code libraries/packages that are used across multiple parts of the repository.
 * `/examples/`: Examples that illustrate how to use the template with specific software tools.
@@ -85,7 +85,7 @@ Organizing a repository into modules has several advantages:
 * Any given module can be run from beginning to end in a reasonable amount of time
 * Well-organized modules produce clean commit histories
 
-he default structure of the template is just an example. You should define and organize modules
+The default structure of the template is just an example. You should define and organize modules
 in the way that makes sense for your projet. You can add additional modules at the top level of the repository --
 for example,
 
