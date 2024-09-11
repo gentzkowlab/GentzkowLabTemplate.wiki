@@ -27,7 +27,7 @@ cd MyRepoName
 # Run the `check_setup.sh` script to create local settings file 
 # local_env.sh, and check that local executables are correctly 
 # installed.
-bash /lib/shell/check_setup.sh
+bash ./lib/shell/check_setup.sh
 
 # Run the `run_all.sh` script to check that the template runs 
 # without error
