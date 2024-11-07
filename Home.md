@@ -46,11 +46,11 @@ The general steps to set up the template to run the example scripts are:
 3. Copy the script(s) to the module(s)' `source` directory
 4. Update the module(s)' `make.sh` script(s) as follows
     * Uncomment the line beginning `#source "${REPO_ROOT}/...` that loads the relevant `run_XXX` shell command
-    * Replace the line beginning `#cp "${REPO_ROOT}/...` with commands to copy any needed inputs to the `/input/` directory
     * Uncomment the line beginning `# run_...` to execute the relevant `run_XXX` shell command, and replace the placeholder script name with the name of your script(s)
+5.  Update the module(s)' `get_inputs.sh` script(s) to create links for any needed inputs in the `/input/` directory
 5. Run the module's `make.sh` script to confirm that the example script executes correctly
 
-The `local_env.sh` settings file at the top level of the repository (created when you run `check_setup.sh` if it didn't exist before) defines the name of executables for software tools like Python and R. If the name of your local executable is different from the default name you can change it in this file. All such tools you intend to use must be callable from the command line (i.e., must be added to the appropriate system path).
+The `local_env.sh` settings file at the top level of the repository (created when you run `check_setup.sh` if it didn't exist before) defines the name of executables for software tools like Python and R. If the name of your local executable is different from the default name you can change it in this file. All such tools you intend to use must be callable from the command line (i.e., must be added to the appropriate system path). In this file, you can also list paths to any external input paths.
 
 # Repository organization
 
