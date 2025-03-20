@@ -11,7 +11,7 @@ The template is distributed under the [MIT license](https://github.com/gentzkow/
 
 The template requires that you have the ability to run Linux/MacOS shell (`.sh`) scripts. Windows users can run these scripts using a Windows Bash emulator such as [GitBash](https://gitforwindows.org/).
 
-The template also requires that you have Git LFS installed. This allows Git to store large binary files (including PDFs) efficiently.
+As an optional feature feature, we also recommend that you have Git LFS installed. This allows Git to store large binary files (including PDFs) efficiently.
 
 # Setup
 
@@ -24,10 +24,10 @@ Then follow these steps.
 git clone https://github.com/MyRepoName
 cd MyRepoName
 
-# Run the `check_setup.sh` script to create local settings file 
+# Run the `setup.sh` script to create local settings file 
 # local_env.sh, and check that local executables are correctly 
 # installed.
-bash ./lib/shell/check_setup.sh
+bash setup.sh
 
 # Run the `run_all.sh` script to check that the template runs 
 # without error
@@ -50,7 +50,7 @@ The general steps to set up the template to run the example scripts are:
 5.  Update the module(s)' `get_inputs.sh` script(s) to create links for any needed inputs in the `/input/` directory
 5. Run the module's `make.sh` script to confirm that the example script executes correctly
 
-The `local_env.sh` settings file at the top level of the repository (created when you run `check_setup.sh` if it didn't exist before) defines the name of executables for software tools like Python and R. If the name of your local executable is different from the default name you can change it in this file. All such tools you intend to use must be callable from the command line (i.e., must be added to the appropriate system path). In this file, you can also list paths to any external input paths.
+The `local_env.sh` settings file at the top level of the repository (created when you run `setup.sh` if it didn't exist before) defines the name of executables for software tools like Python and R. If the name of your local executable is different from the default name you can change it in this file. All such tools you intend to use must be callable from the command line (i.e., must be added to the appropriate system path). In this file, you can also list paths to any external input paths.
 
 # Repository organization
 
@@ -59,7 +59,8 @@ The `local_env.sh` settings file at the top level of the repository (created whe
 * `README.txt`: The repository's readme file.
 * `LICENSE.txt`: The template's MIT License.
 * `run_all.sh`: Runs the repository from beginning to end.
-* `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git. If it doesn't exist it is created when you run lib/shell/check_setup.sh"
+* `setup.sh`: Meant to be run when you first clone the template (or first clone a repo based on the template). It creates local_env.sh, runs get_inputs.sh in each module, and runs make_externals.sh.
+* `local_env.sh`: Stores settings and paths specific to a user's local environment. This file is not committed to Git. If it doesn't exist it is created when you run `lib/shell/check_setup.sh` or `setup.sh`"
 * `/lib/`: Contains code libraries/packages that are used across multiple parts of the repository.
 * `/examples/`: Examples that illustrate how to use the template with specific software tools.
 * `/0_raw/`: Contains raw data, images, etc. that are inputs to the code downstream and are committed to the repository.
@@ -131,13 +132,13 @@ issue the appropriate command line calls to run a given script. You could replac
 with direct command-line calls -- for example, you could replace the line
 
 ```
-run_python wrangle_data.py ../$LOGFILE
+run_python wrangle_data.py "${LOGFILE}" || exit 1
 ```
 
 in `1_data/make.sh` with
 
 ```
-python3 wrangle_data.py >> ../$LOGFILE
+python3 wrangle_data.py >> "${LOGFILE}" || exit 1
 ```
 
 The advantages of using the wrapper commands include:
@@ -151,9 +152,9 @@ The advantages of using the wrapper commands include:
 
 ## Inputs and outputs
 
-Code in a module's `/source/` directory should only call inputs from the module's `/input/` directory, or, in the case of inputs that are produced within the module itself, from `/output/` or `/temp/` (a temporary directory that will be ignored by Git). **Code should never reference files elsewhere in the repository, or files external to the repository, directly**.
+Code in a module's `/source/` directory should only call inputs from the module's `/input/` directory, or, in the case of inputs that are produced within the module itself, from `/output/` or `/temp/` (a temporary directory that will be ignored by Git). **Code should never reference files elsewhere in the repository, or files external to the repository, directly**. 
 
-The module's `input` directory should be populated by the module's `make.sh` script. It should never be modified directly by the user.
+The module's `input` directory should be populated by the module's `make.sh` script which calls `get_inputs.sh`. It should never be modified directly by the user.
 
 All output should be placed the module's `/output/` directory.
 
@@ -167,9 +168,9 @@ Benefits of following these rules include:
 
 ## External dependencies
 
-In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `local_env.sh`. The `make.sh` scripts in the individual modules can then be updated to create symlinks to the external resources within `/input/`.
+In some cases, a repository may depend on data files or other inputs that are external to the repository. The most common case is data files that cannot be committed to Git (either because they are too large or because their license does not permit it). In this case, the local paths to these external dependencies should be defined as shell variables in `local_env.sh`. The `lib/shell/make_externals.sh` script should then be be run to create symlinks to the external resources within the root of the repo.
 
-The comments in `user_env.sh` should provide detail on the nature of the external files, their provenance, and how a user can locate them. If the external files are raw data, they should be documented with a `README` just like the files in `0_raw`. If the external files are produced in a different repository, they should be called in a way that records the repository and revision that produced them.
+The comments in `local_env.sh` should provide detail on the nature of the external files, their provenance, and how a user can locate them. If the external files are raw data, they should be documented with a `README` just like the files in `0_raw`. If the external files are produced in a different repository, they should be called in a way that records the repository and revision that produced them.
 
 # FAQ
 
