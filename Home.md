@@ -11,7 +11,7 @@ The template is distributed under the [MIT license](https://github.com/gentzkow/
 
 The template requires that you have the ability to run Linux/MacOS shell (`.sh`) scripts. Windows users can run these scripts using a Windows Bash emulator such as [GitBash](https://gitforwindows.org/).
 
-As an optional feature feature, we also recommend that you have Git LFS installed. This allows Git to store large binary files (including PDFs) efficiently.
+As an optional feature, we also recommend that you have Git LFS installed. This allows Git to store large binary files (including PDFs) efficiently.
 
 # Setup
 
