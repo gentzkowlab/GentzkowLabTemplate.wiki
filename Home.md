@@ -13,6 +13,8 @@ The template requires that you have the ability to run Linux/MacOS shell (`.sh`)
 
 As an optional feature, we also recommend that you have Git LFS installed. This allows Git to store large binary files (including PDFs) efficiently.
 
+We also recommend setting up a project Google Drive to organize files related to the project. You can find a template structure for the Drive along with setup instructions [here](https://drive.google.com/drive/u/1/folders/1H09wDCePonKPsxSiQ3ZYVCnMKDKteFnQ).
+
 # Setup
 
 To create your own repository from the template, navigate to its [GitHub page](https://github.com/gentzkow/GentzkowLabTemplate) and click `Use this template`. See GitHub's [documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) for more details.
