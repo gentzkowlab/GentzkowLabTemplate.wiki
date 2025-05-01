@@ -158,7 +158,7 @@ Code in a module's `/source/` directory should only call inputs from the module'
 
 The module's `input` directory should be populated by the module's `make.sh` script which calls `get_inputs.sh`. It should never be modified directly by the user.
 
-All output should be placed the module's `/output/` directory. Files that cannot be committed to Git (e.g. because they are too large), should be placed in `/output_local/` instead, which is not committed to Git by default.
+All output should be placed the module's `/output/` directory. Files that cannot be committed to Git (e.g. because they are too large) should be placed in `/output_local/` instead, which is not committed to Git by default.
 
 Benefits of following these rules include:
 * The input-output structure of each module is transparent to the user
