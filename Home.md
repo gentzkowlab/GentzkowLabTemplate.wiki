@@ -1,3 +1,8 @@
+> [!NOTE] 
+> Please visit our [documentation website](https://gentzkowlab.github.io/GentzkowLabTemplate/) for the most up-to-date and comprehensive information.
+
+---
+
 # Overview
 
 This template is designed to provide a simple, extendable, and reproducible framework that allows teams of researchers to to collaborate using multiple software tools (e.g., Python, R, Stata, Latex, Julia) across multiple  platforms (Linux/MacOS, Windows).
